@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Бухгалтерские услуги — заявка на консультацию</title>
+<style>
+  :root{
+    --ink:#22302b;
+    --paper:#fbf8f2;
+    --card:#ffffff;
+    --line:#e6e0d4;
+    --accent:#c9794f;
+    --accent-deep:#a85d38;
+    --green:#4f7a64;
+    --green-soft:#e9f1ec;
+    --font-display:'Georgia', 'Times New Roman', serif;
+    --font-body:'Helvetica Neue', Arial, sans-serif;
+    --font-mono:'Courier New', monospace;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:
+      radial-gradient(1200px 600px at 80% -10%, #f3e3d2 0%, transparent 60%),
+      var(--paper);
+    color:var(--ink);
+    font-family:var(--font-body);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{
+    max-width:960px;
+    margin:0 auto;
+    padding:0 24px;
+  }
+
+  header{ padding:32px 0 20px; }
+  .brand{
+    display:flex; justify-content:space-between; align-items:center;
+    flex-wrap:wrap; gap:10px;
+  }
+  .brand .mark{
+    font-family:var(--font-display);
+    font-size:24px; font-weight:700; letter-spacing:0.3px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .brand .mark .dot{
+    width:10px; height:10px; border-radius:50%;
+    background:var(--accent); display:inline-block;
+  }
+  .brand .tag{
+    font-size:13px; color:var(--green);
+    background:var(--green-soft);
+    padding:6px 14px; border-radius:999px; font-weight:600;
+  }
+
+  .hero{
+    padding:56px 0 48px;
+    display:grid; grid-template-columns:1.3fr 1fr;
+    gap:40px; align-items:center;
+  }
+  .hero .eyebrow{
+    font-size:13px; letter-spacing:3px; text-transform:uppercase;
+    color:var(--accent-deep); font-weight:700; margin-bottom:16px;
+  }
+  .hero h1{
+    font-family:var(--font-display);
+    font-size:clamp(32px, 5vw, 50px);
+    line-height:1.18; margin:0 0 20px; font-weight:400;
+  }
+  .hero p{
+    font-size:17px; max-width:46ch; color:#4a5650;
+  }
+  .hero-card{
+    background:var(--card); border:1px solid var(--line);
+    border-radius:20px; padding:30px;
+    box-shadow:0 14px 40px -20px rgba(34,48,43,0.25);
+  }
+  .hero-card .stat{
+    display:flex; justify-content:space-between; align-items:baseline;
+    padding:14px 0; border-bottom:1px solid var(--line);
+  }
+  .hero-card .stat:last-child{border-bottom:none;}
+  .hero-card .stat .num{
+    font-family:var(--font-display); font-size:26px; color:var(--accent-deep);
+  }
+  .hero-card .stat .lbl{
+    font-size:13px; color:#7e8983; text-align:right;
+  }
+
+  .services{ padding:50px 0; }
+  .section-head{ margin-bottom:30px; }
+  .section-head .eyebrow{
+    font-size:13px; letter-spacing:3px; text-transform:uppercase;
+    color:var(--accent-deep); font-weight:700; margin-bottom:10px;
+  }
+  .section-head h2{
+    font-family:var(--font-display); font-size:32px; font-weight:400; margin:0;
+  }
+  .service-grid{
+    display:grid; grid-template-columns:repeat(auto-fit, minmax(240px,1fr)); gap:18px;
+  }
+  .service{
+    background:var(--card); border:1px solid var(--line);
+    border-radius:16px; padding:26px;
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .service:hover{
+    transform:translateY(-3px);
+    box-shadow:0 14px 30px -20px rgba(34,48,43,0.3);
+  }
+  .service .icon{
+    width:42px; height:42px; border-radius:12px;
+    background:var(--green-soft);
+    display:flex; align-items:center; justify-content:center;
+    font-size:20px; margin-bottom:14px;
+  }
+  .service h3{
+    font-family:var(--font-display); font-size:19px; font-weight:700; margin:0 0 8px;
+  }
+  .service p{ font-size:14px; color:#5c6660; margin:0; }
+
+  .form-section{ padding:50px 0 80px; }
+  .form-card{
+    background:var(--card); border:1px solid var(--line);
+    border-radius:22px; padding:40px;
+    box-shadow:0 20px 50px -30px rgba(34,48,43,0.3);
+  }
+  .form-grid{
+    display:grid; grid-template-columns:1fr 1fr; gap:22px 28px;
+  }
+  .field{ display:flex; flex-direction:column; gap:8px; }
+  .field.full{ grid-column:1 / -1; }
+  .field label{ font-size:13px; font-weight:600; color:#5c6660; }
+  .field input, .field select, .field textarea{
+    border:1px solid var(--line); border-radius:10px;
+    background:#fdfbf7; padding:12px 14px; font-size:15px;
+    font-family:var(--font-body); color:var(--ink); outline:none;
+    transition:border-color .2s ease, box-shadow .2s ease;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus{
+    border-color:var(--accent);
+    box-shadow:0 0 0 3px rgba(201,121,79,0.15);
+  }
+  .field textarea{ resize:vertical; min-height:100px; }
+  .radio-row{ display:flex; gap:10px; flex-wrap:wrap; padding-top:2px; }
+  .radio-row label{
+    display:flex; align-items:center; gap:6px; font-size:14px; font-weight:400;
+    color:var(--ink); cursor:pointer; border:1px solid var(--line);
+    border-radius:999px; padding:8px 16px; transition:all .15s ease;
+  }
+  .radio-row input{ display:none; }
+  .radio-row label:has(input:checked){
+    background:var(--green-soft); border-color:var(--green); color:var(--green); font-weight:700;
+  }
+
+  .submit-row{
+    margin-top:30px; display:flex; align-items:center; gap:20px; flex-wrap:wrap;
+  }
+  .submit-btn{
+    font-size:15px; font-weight:700; background:var(--accent); color:#fff;
+    border:none; border-radius:12px; padding:16px 36px; cursor:pointer;
+    transition:background .2s ease, transform .15s ease;
+  }
+  .submit-btn:hover{ background:var(--accent-deep); transform:translateY(-1px); }
+  .submit-btn:disabled{ background:var(--green); cursor:default; transform:none; }
+  .submit-note{ font-size:13px; color:#9a948a; }
+
+  .confirm{
+    display:none; margin-top:24px; padding:18px 22px; border-radius:12px;
+    border-left:4px solid var(--green); background:var(--green-soft);
+    font-size:15px; color:#33503f;
+  }
+  .confirm.show{ display:block; }
+
+  footer{ border-top:1px solid var(--line); padding:32px 0 40px; }
+  .footer-grid{
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:24px; font-size:14px;
+  }
+  .footer-grid .col h4{
+    font-size:11px; letter-spacing:2px; text-transform:uppercase;
+    color:#a39d92; margin:0 0 10px;
+  }
+  .footer-grid .col p{ margin:0; color:#5c6660; line-height:1.7; }
+
+  @media (max-width:780px){
+    .hero{ grid-template-columns:1fr; }
+    .form-grid{ grid-template-columns:1fr; }
+  }
+
+  :focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
+
+  /* MODAL */
+  .modal-overlay{
+    display:none;
+    position:fixed; inset:0;
+    background:rgba(34,48,43,0.45);
+    align-items:center; justify-content:center;
+    z-index:1000;
+    padding:20px;
+  }
+  .modal-overlay.show{
+    display:flex;
+    animation:fadeIn .25s ease;
+  }
+  .modal{
+    background:var(--card);
+    border-radius:20px;
+    padding:40px;
+    max-width:380px;
+    width:100%;
+    text-align:center;
+    box-shadow:0 30px 60px -20px rgba(34,48,43,0.4);
+    animation:popIn .35s ease;
+  }
+  .modal-icon{
+    font-size:42px;
+    margin-bottom:14px;
+  }
+  .modal h3{
+    font-family:var(--font-display);
+    font-size:24px;
+    margin:0 0 10px;
+    font-weight:700;
+  }
+  .modal p{
+    font-size:15px;
+    color:#5c6660;
+    margin:0 0 20px;
+  }
+  .modal-contact{
+    background:var(--green-soft);
+    border-radius:12px;
+    padding:14px 18px;
+    margin-bottom:24px;
+    text-align:left;
+  }
+  .modal-contact-row{
+    font-size:14px;
+    color:#33503f;
+    padding:4px 0;
+    font-weight:600;
+  }
+  .modal-close{
+    font-size:15px;
+    font-weight:700;
+    background:var(--accent);
+    color:#fff;
+    border:none;
+    border-radius:12px;
+    padding:14px 32px;
+    cursor:pointer;
+    transition:background .2s ease;
+  }
+  .modal-close:hover{ background:var(--accent-deep); }
+
+  @keyframes fadeIn{
+    from{opacity:0;}
+    to{opacity:1;}
+  }
+  @keyframes popIn{
+    from{opacity:0; transform:scale(0.9) translateY(10px);}
+    to{opacity:1; transform:scale(1) translateY(0);}
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <div class="mark"><span class="dot"></span>Точка Учёта</div>
+      <div class="tag">Бухгалтерское сопровождение бизнеса</div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div>
+      <div class="eyebrow">Заявка на консультацию</div>
+      <h1>Разберём ваш учёт по одной заявке</h1>
+      <p>Опишите задачу — отчётность, расчёты, налоги или регистрация — и получите ответ от практикующего бухгалтера в течение рабочего дня.</p>
+    </div>
+    <div class="hero-card">
+      <div class="stat">
+        <div class="num">10 лет</div>
+        <div class="lbl">практического опыта<br>в учёте и аудите</div>
+      </div>
+      <div class="stat">
+        <div class="num">120+</div>
+        <div class="lbl">сотрудников в компаниях<br>на сопровождении</div>
+      </div>
+      <div class="stat">
+        <div class="num">1 день</div>
+        <div class="lbl">срок ответа<br>на заявку</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="services">
+    <div class="section-head">
+      <div class="eyebrow">Направления работы</div>
+      <h2>Чем можем помочь</h2>
+    </div>
+    <div class="service-grid">
+      <div class="service">
+        <div class="icon">📘</div>
+        <h3>Ведение учёта</h3>
+        <p>Бухгалтерское и налоговое сопровождение ООО и ИП на регулярной основе.</p>
+      </div>
+      <div class="service">
+        <div class="icon">📤</div>
+        <h3>Отчётность</h3>
+        <p>Подготовка и своевременная сдача отчётности в ФНС, СФР и статистику.</p>
+      </div>
+      <div class="service">
+        <div class="icon">💳</div>
+        <h3>Зарплата и кадры</h3>
+        <p>Расчёт зарплаты, отпускных, больничных, кадровый учёт сотрудников.</p>
+      </div>
+      <div class="service">
+        <div class="icon">🏢</div>
+        <h3>Регистрация и ликвидация</h3>
+        <p>Оформление ИП, ООО, изменения в ЕГРЮЛ, закрытие бизнеса.</p>
+      </div>
+      <div class="service">
+        <div class="icon">🗂️</div>
+        <h3>Восстановление учёта</h3>
+        <p>Приведение в порядок документов и баз данных за прошлые периоды.</p>
+      </div>
+      <div class="service">
+        <div class="icon">💬</div>
+        <h3>Консультация</h3>
+        <p>Разовый вопрос по налогам, отчётности или выбору режима налогообложения.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="form-section">
+    <div class="section-head">
+      <div class="eyebrow">Заявка</div>
+      <h2>Оставить заявку на услугу</h2>
+    </div>
+
+    <form class="form-card" id="form" action="https://formspree.io/f/mlgkppjp" method="POST">
+      <input type="hidden" name="_subject" value="Новая заявка с сайта «Точка Учёта»">
+
+      <div class="form-grid">
+        <div class="field">
+          <label for="name">Имя</label>
+          <input type="text" id="name" name="Имя" required>
+        </div>
+        <div class="field">
+          <label for="contact">Телефон или почта</label>
+          <input type="text" id="contact" name="Контакт" required>
+        </div>
+
+        <div class="field full">
+          <label>Форма бизнеса</label>
+          <div class="radio-row">
+            <label><input type="radio" name="Форма" value="ИП" checked><span>ИП</span></label>
+            <label><input type="radio" name="Форма" value="ООО"><span>ООО</span></label>
+            <label><input type="radio" name="Форма" value="Самозанятый"><span>Самозанятый</span></label>
+            <label><input type="radio" name="Форма" value="Другое"><span>Другое</span></label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="service">Интересующая услуга</label>
+          <select id="service" name="Услуга" required>
+            <option value="">— выберите —</option>
+            <option>Ведение учёта</option>
+            <option>Отчётность</option>
+            <option>Зарплата и кадры</option>
+            <option>Регистрация и ликвидация</option>
+            <option>Восстановление учёта</option>
+            <option>Консультация</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="taxsys">Система налогообложения (если знаете)</label>
+          <input type="text" id="taxsys" name="Система налогообложения" placeholder="УСН, ОСН, патент...">
+        </div>
+
+        <div class="field full">
+          <label for="details">Опишите задачу</label>
+          <textarea id="details" name="Описание" placeholder="Что нужно сделать, какие сложности, сроки..."></textarea>
+        </div>
+      </div>
+
+      <div class="submit-row">
+        <button type="submit" class="submit-btn">Отправить заявку</button>
+        <div class="submit-note">Ответим в течение рабочего дня</div>
+      </div>
+
+    </form>
+  </section>
+
+  <div class="modal-overlay" id="overlay">
+    <div class="modal">
+      <div class="modal-icon">✅</div>
+      <h3>Заявка отправлена!</h3>
+      <p>Мы получили вашу заявку и свяжемся с вами в течение рабочего дня.</p>
+      <div class="modal-contact">
+        <div class="modal-contact-row">📞 +7 (000) 000-00-00</div>
+        <div class="modal-contact-row">✉️ info@tochkaucheta.example</div>
+      </div>
+      <button class="modal-close" id="modalClose">Закрыть</button>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="col">
+        <h4>Контакты</h4>
+        <p>info@tochkaucheta.example<br>+7 (000) 000-00-00</p>
+      </div>
+      <div class="col">
+        <h4>Режим работы</h4>
+        <p>Пн–Пт, 9:00–18:00<br>Ответ на заявки — в течение дня</p>
+      </div>
+      <div class="col">
+        <h4>О нас</h4>
+        <p>Бухгалтерское сопровождение ИП и ООО.<br>10 лет практики в учёте и отчётности.</p>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<script>
+const form = document.getElementById('form');
+const overlay = document.getElementById('overlay');
+const modalClose = document.getElementById('modalClose');
+
+form.addEventListener('submit', function(e){
+  e.preventDefault();
+  const btn = form.querySelector('.submit-btn');
+  btn.disabled = true;
+  btn.textContent = 'Отправка...';
+
+  fetch(form.action, {
+    method:'POST',
+    body:new FormData(form),
+    headers:{'Accept':'application/json'}
+  }).then(()=>{
+    overlay.classList.add('show');
+    form.reset();
+    btn.textContent = 'Отправить заявку';
+    btn.disabled = false;
+  }).catch(()=>{
+    btn.textContent = 'Отправить заявку';
+    btn.disabled = false;
+    alert('Не удалось отправить. Попробуйте позже или свяжитесь напрямую.');
+  });
+});
+
+modalClose.addEventListener('click', ()=> overlay.classList.remove('show'));
+overlay.addEventListener('click', (e)=>{
+  if(e.target === overlay) overlay.classList.remove('show');
+});
+</script>
+
+</body>
+</html>
